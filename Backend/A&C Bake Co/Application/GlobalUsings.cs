@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Application
-{
-    internal class GlobalUsings
-    {
-    }
-}
+﻿global using FluentValidation;
+global using MediatR;
+global using Microsoft.EntityFrameworkCore;
+global using Application.Common;
+global using Domain;

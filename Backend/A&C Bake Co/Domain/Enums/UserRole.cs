@@ -6,6 +6,8 @@ namespace Domain.Enums
 {
     public enum UserRole
     {
-
+        Administrator,
+        ProductManager,
+        Cashier
     }
 }
