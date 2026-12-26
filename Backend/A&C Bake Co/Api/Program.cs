@@ -1,6 +1,4 @@
 using Application;
-using Application.Common;
-using FluentValidation;
 using Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
