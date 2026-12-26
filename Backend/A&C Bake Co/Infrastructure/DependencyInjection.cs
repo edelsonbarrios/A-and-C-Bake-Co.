@@ -1,11 +1,6 @@
-﻿using Application.Common;
-using Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+﻿using Infrastructure.Persistence;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Infrastructure
 {
@@ -17,7 +12,7 @@ namespace Infrastructure
 
             services.AddDbContext<ApplicationDbContext>(
                 opt => opt.UseNpgsql(
-                    configuration.GetConnectionString("Default")
+                    configuration.GetConnectionString("DefaultConnection")
                     )
                 .UseSnakeCaseNamingConvention()
                 );
