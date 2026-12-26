@@ -16,7 +16,7 @@ namespace Infrastructure.Persistence.Configurations
             builder.HasKey(e => e.Id);
 
             //Constraints
-            builder.HasIndex(e => e.Username);
+            builder.HasIndex(e => e.Username).IsUnique();
 
             builder.Property(e => e.Username).IsRequired().HasMaxLength(255);
             builder.Property(e => e.HashedPassword).IsRequired().HasMaxLength(255);
