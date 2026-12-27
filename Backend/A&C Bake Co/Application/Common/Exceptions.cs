@@ -4,7 +4,9 @@ using System.Text;
 
 namespace Application
 {
-    internal class Exceptions
-    {
-    }
+    public sealed class NotFoundException(string type, int id) : Exception($"{type} record with identifier \'{id}\' could not be found.");
+
+    public sealed class BusinessRuleException(string message) : Exception(message);
+
+    public sealed class DuplicateException(string message) : Exception(message);
 }

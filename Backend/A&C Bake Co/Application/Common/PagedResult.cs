@@ -4,7 +4,10 @@ using System.Text;
 
 namespace Application.Common
 {
-    internal class PagedResult
-    {
-    }
+    public sealed record PagedResult<T>(
+        IReadOnlyList<T> items,
+        int page,
+        int size,
+        int totalCount
+        );
 }
