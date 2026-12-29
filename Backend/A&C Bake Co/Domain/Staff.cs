@@ -27,5 +27,24 @@ namespace Domain
             FirstName = firstName;
             Role = role;
         }
+
+        public void Update(string userName, string lastName, string firstName, UserRole newRole)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(userName);
+            ArgumentException.ThrowIfNullOrWhiteSpace(lastName);
+            ArgumentException.ThrowIfNullOrWhiteSpace(firstName);
+
+            Username = userName;
+            LastName = lastName;
+            FirstName = firstName;
+            Role = newRole;
+        }
+
+        public void ChangePassword(string newHashedPassword)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(newHashedPassword);
+
+            HashedPassword = newHashedPassword;
+        }
     }
 }

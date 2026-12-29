@@ -22,7 +22,7 @@ namespace Api
                 },
                 NotFoundException => new() { Status = StatusCodes.Status404NotFound, Detail = exception.Message },
                 DuplicateException => new() { Status = StatusCodes.Status409Conflict, Detail = exception.Message },
-                BusinessRuleException => new() { Status = StatusCodes.Status400BadRequest, Detail = exception.Message},
+                BusinessRuleException => new() { Status = StatusCodes.Status400BadRequest, Detail = exception.Message },
                 DbUpdateConcurrencyException => new()
                 {
                     Status = StatusCodes.Status409Conflict,
