@@ -3,7 +3,7 @@ using Domain.Enums;
 
 namespace Application.Staffs.Commands.CreateStaff
 {
-    internal sealed record CreateStaffCommand(
+    public sealed record CreateStaffCommand(
         string Username,
         string Password,
         string LastName,
@@ -11,7 +11,7 @@ namespace Application.Staffs.Commands.CreateStaff
         string Role
         ) : IRequest<StaffResponse>;
 
-    internal sealed class CreateStaffCommandValidator : AbstractValidator<CreateStaffCommand>
+    public sealed class CreateStaffCommandValidator : AbstractValidator<CreateStaffCommand>
     {
         public CreateStaffCommandValidator()
         {
@@ -25,7 +25,9 @@ namespace Application.Staffs.Commands.CreateStaff
                 .NotEmpty()
                 .WithMessage("Password is required")
                 .MaximumLength(255)
-                .WithMessage("Password must not exceed 255 characters");
+                .WithMessage("Password must not exceed 255 characters")
+                .MinimumLength(8)
+                .WithMessage("Password must be at least 8 characters");
 
             RuleFor(x => x.LastName)
                 .NotEmpty()
